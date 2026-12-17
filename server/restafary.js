@@ -65,6 +65,7 @@ export const restafary = currify(async (options, request, response, next) => {
         root = '/',
         tryToCatch = _tryToCatch,
         read,
+        remove,
     } = options;
     
     const params = {
@@ -73,6 +74,7 @@ export const restafary = currify(async (options, request, response, next) => {
         response,
         tryToCatch,
         read,
+        remove,
     };
     
     let name = ponse.getPathName(req);
@@ -142,7 +144,7 @@ function getMsg(name, req) {
 }
 
 async function onFS(params, callback) {
-    const {tryToCatch, read} = params;
+    const {tryToCatch, read, remove} = params;
     const pathError = 'Could not write file/create directory in root on windows!';
     const p = params;
     const {name} = p;
@@ -197,7 +199,9 @@ async function onFS(params, callback) {
         });
     
     case 'DELETE': {
-        const [error] = await tryToCatch(Fs.remove, query, pathOS, p.request);
+        const [error] = await tryToCatch(Fs.remove, query, pathOS, p.request, {
+            remove,
+        });
         
         callback(error, optionsDefaults);
         return;
