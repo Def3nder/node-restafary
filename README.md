@@ -74,6 +74,9 @@ The middleware waits for the function to finish. A thrown error or rejected
 promise uses the normal DELETE error response. Omit the option for the default
 deletion behavior.
 
+The package exports `supportsRemoveHook` so callers can check that the
+installed version supports the option.
+
 ## License
 
 MIT

@@ -55,6 +55,8 @@ const Fs = {
 
 const isDev = process.env.NODE_ENV === 'development';
 
+export const supportsRemoveHook = true;
+
 export const restafary = currify(async (options, request, response, next) => {
     const req = request;
     const res = response;
